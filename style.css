@@ -1,0 +1,110 @@
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+}
+
+.product-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+
+    transition:
+        transform 250ms ease,
+        box-shadow 250ms ease;
+}
+
+.product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+}
+
+.hit {
+    grid-column: span 2;
+}
+
+.hit::before {
+    content: "Хіт продажів";
+    position: absolute;
+    top: 12px;
+    left: 12px;
+
+    background: crimson;
+    color: white;
+
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+
+    z-index: 2;
+}
+
+.product-img {
+    position: relative;
+}
+
+.product-img img {
+    width: 100%;
+    display: block;
+}
+
+.product-actions {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: rgba(0, 0, 0, 0.45);
+
+    opacity: 0;
+
+    transition:
+        opacity 250ms ease-out 100ms;
+}
+
+.product-img:hover .product-actions {
+    opacity: 1;
+}
+
+.product-info {
+    padding: 16px;
+}
+
+.product-name {
+    margin-bottom: 8px;
+}
+
+.product-price {
+    color: green;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.action-btn {
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+
+    background: #1976d2;
+    color: white;
+    cursor: pointer;
+
+    transition:
+        background-color 200ms ease,
+        transform 200ms ease;
+}
+
+.action-btn:hover {
+    background: #1565c0;
+}
+
+.action-btn:active {
+    background: #0d47a1;
+}
